@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { ConfigReader } from '@backstage/config';
 import { ScmIntegrations } from '@backstage/integration';
 import {
+  createFileInsertAction,
   createGithubReleaseCheckAction,
   createGithubSubjectAction,
   createYamlUpdateAction,
@@ -99,5 +100,33 @@ describe('github:release:check', () => {
   it('explains a missing release, and does not hide other failures', async () => {
     await expect(run(404).result).rejects.toThrow('shop has no release 1.0.0');
     await expect(run(500).result).rejects.toThrow('500');
+  });
+});
+
+describe('file:insert', () => {
+  let workspacePath: string;
+  beforeEach(async () => {
+    workspacePath = await mkdtemp(join(tmpdir(), 'file-insert-'));
+    await writeFile(join(workspacePath, 'list'), 'in: [a, b]\nend\n');
+  });
+  afterEach(() => rm(workspacePath, { recursive: true }));
+
+  const run = (after: string, text: string) =>
+    createFileInsertAction().handler({
+      workspacePath,
+      input: { path: 'list', after, text },
+    } as any);
+
+  it('inserts the text and keeps the rest', async () => {
+    await run('in: [a,', ' $& c,');
+    expect(await readFile(join(workspacePath, 'list'), 'utf8')).toBe(
+      'in: [a, $& c, b]\nend\n',
+    );
+  });
+
+  it('refuses an unclear place and text that is already there', async () => {
+    await expect(run('missing', 'c')).rejects.toThrow('0 times');
+    await expect(run('n', 'c')).rejects.toThrow('2 times');
+    await expect(run('in: [', 'a, b')).rejects.toThrow('already contains');
   });
 });
