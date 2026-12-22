@@ -2,4 +2,4 @@
 
 Backstage developer portal.
 
-Part of the `atkaridarshan-org` internal developer platform. Ownership: see `.github/CODEOWNERS`.
+Owned by `platform-team` and shared by every project in `atkaridarshan-org`. Nothing is built here yet.
