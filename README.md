@@ -34,7 +34,7 @@ New to Backstage? These are the terms that matter here:
 
 | Path                                      | Holds                                                                                                                |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `app-config.yaml`                         | Settings shared by every environment                                                                                 |
+| `app-config.yaml`                         | Settings shared by every environment, and the layout and links of the home page                                      |
 | `app-config.development.yaml`             | Added by `yarn start`. Not in the image                                                                              |
 | `app-config.production.yaml`              | Added in the image. Reads environment variables                                                                      |
 | `packages/app`                            | The web UI: sign-in page, sidebar, and the list of frontend plugins in `package.json`                                |
@@ -102,18 +102,18 @@ yarn tsc && yarn lint && yarn prettier:check && CI=true yarn test
 
 The image reads these variables. All are required.
 
-| Variable                                          | Secret | Meaning                                                                                      |
-| ------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------- |
-| `BASE_URL`                                        |        | Public address, for example `https://backstage.<domain>`, without a trailing slash           |
-| `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER` |        | Database connection. The user needs `CREATEDB`, because each plugin creates its own database |
-| `POSTGRES_PASSWORD`                               | yes    |                                                                                              |
-| `GITHUB_APP_ID`, `GITHUB_APP_CLIENT_ID`           |        | The Backstage GitHub App, used both to read the org and to sign people in                    |
-| `GITHUB_APP_CLIENT_SECRET`                        | yes    |                                                                                              |
-| `GITHUB_APP_PRIVATE_KEY`                          | yes    | The whole PEM file, with its line breaks                                                     |
-| `ARGOCD_URL`                                      |        | Public address of Argo CD; also used for links                                               |
-| `ARGOCD_AUTH_TOKEN`                               | yes    | Token of a read-only Argo CD account                                                         |
-| `IMAGE_REGISTRY`                                  |        | Prefix of service images, `<registry>/<platform>`; templates write it into new values files  |
-| `PLATFORM_DOMAIN`                                 |        | Domain of the apps; used for the hostnames in templates and the links on service pages       |
+| Variable                                          | Secret | Meaning                                                                                                  |
+| ------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------- |
+| `BASE_URL`                                        |        | Public address, for example `https://backstage.<domain>`, without a trailing slash                       |
+| `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER` |        | Database connection. The user needs `CREATEDB`, because each plugin creates its own database             |
+| `POSTGRES_PASSWORD`                               | yes    |                                                                                                          |
+| `GITHUB_APP_ID`, `GITHUB_APP_CLIENT_ID`           |        | The Backstage GitHub App, used both to read the org and to sign people in                                |
+| `GITHUB_APP_CLIENT_SECRET`                        | yes    |                                                                                                          |
+| `GITHUB_APP_PRIVATE_KEY`                          | yes    | The whole PEM file, with its line breaks                                                                 |
+| `ARGOCD_URL`                                      |        | Public address of Argo CD; also used for links                                                           |
+| `ARGOCD_AUTH_TOKEN`                               | yes    | Token of a read-only Argo CD account                                                                     |
+| `IMAGE_REGISTRY`                                  |        | Prefix of service images, `<registry>/<platform>`; templates write it into new values files              |
+| `PLATFORM_DOMAIN`                                 |        | Domain of the apps; used for the hostnames in templates and the links on the home page and service pages |
 
 ### GitHub App
 

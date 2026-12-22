@@ -10,12 +10,14 @@ The portal should show CI runs, deployment status, pods and docs. Several of the
 
 ## Decision
 
-| Feature        | Package                                      | Why                                                                                                                                                                                          |
-| -------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kubernetes     | `@backstage/plugin-kubernetes`               | Part of Backstage itself                                                                                                                                                                     |
-| TechDocs       | `@backstage/plugin-techdocs`                 | Part of Backstage itself                                                                                                                                                                     |
-| GitHub Actions | `@backstage-community/plugin-github-actions` | Maintained in the community repo, supports the new frontend system                                                                                                                           |
-| Argo CD        | `@backstage-community/plugin-argocd`         | Maintained in the community repo, supports the new frontend system, reads through its own backend with a permission check, and shows several applications per component, one per environment |
+| Feature                      | Package                                                  | Why                                                                                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kubernetes                   | `@backstage/plugin-kubernetes`                           | Part of Backstage itself                                                                                                                                                                     |
+| TechDocs                     | `@backstage/plugin-techdocs`                             | Part of Backstage itself                                                                                                                                                                     |
+| GitHub Actions               | `@backstage-community/plugin-github-actions`             | Maintained in the community repo, supports the new frontend system                                                                                                                           |
+| Argo CD                      | `@backstage-community/plugin-argocd`                     | Maintained in the community repo, supports the new frontend system, reads through its own backend with a permission check, and shows several applications per component, one per environment |
+| Home page                    | `@backstage/plugin-home`                                 | Part of Backstage itself. Its layout and links are in `app-config.yaml`                                                                                                                      |
+| Open pull requests of a team | `@backstage-community/plugin-github-pull-requests-board` | Deployments wait in pull requests. It reads GitHub as the person who is signed in, so nobody sees a repo they have no access to                                                              |
 
 The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained too. We prefer one source for community plugins.
 
