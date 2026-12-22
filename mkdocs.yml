@@ -1,0 +1,3 @@
+site_name: Developer portal
+plugins:
+  - techdocs-core

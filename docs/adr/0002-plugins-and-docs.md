@@ -1,0 +1,30 @@
+# 0002: Which plugins, and docs rendered in the portal
+
+- Status: accepted
+- Date: 2026-12-22
+- Deciders: platform-team
+
+## Context
+
+The portal should show CI runs, deployment status, pods and docs. Several of these have more than one plugin.
+
+## Decision
+
+| Feature        | Package                                      | Why                                                                                                                                                                                          |
+| -------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kubernetes     | `@backstage/plugin-kubernetes`               | Part of Backstage itself                                                                                                                                                                     |
+| TechDocs       | `@backstage/plugin-techdocs`                 | Part of Backstage itself                                                                                                                                                                     |
+| GitHub Actions | `@backstage-community/plugin-github-actions` | Maintained in the community repo, supports the new frontend system                                                                                                                           |
+| Argo CD        | `@backstage-community/plugin-argocd`         | Maintained in the community repo, supports the new frontend system, reads through its own backend with a permission check, and shows several applications per component, one per environment |
+
+The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained too. We prefer one source for community plugins.
+
+**Kubernetes access** uses the pod's own service account. There is one cluster, so no stored cluster credentials are needed.
+
+**Docs are rendered by the portal** when someone opens them, and kept in the container. Backstage recommends rendering in each repo's CI and storing the result in a bucket. That needs a bucket, an IAM role for every repo and another shared workflow, which is not worth it for a few small sites.
+
+## Consequences
+
+- The first visit to a docs page after a restart takes a few seconds, and a second replica would render its own copy.
+- The image contains Python and MkDocs. Docs come from repos in the org, and MkDocs runs without the plugins and hooks TechDocs does not allow.
+- Move to rendering in CI with an S3 bucket when docs get slow or the portal runs more than one replica.
