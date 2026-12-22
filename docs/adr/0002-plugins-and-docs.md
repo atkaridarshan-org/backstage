@@ -21,12 +21,12 @@ The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained to
 
 **Kubernetes access** uses the pod's own service account. There is one cluster, so no stored cluster credentials are needed.
 
-**Docs are rendered by the portal** when someone opens them, and kept in the container. Backstage recommends rendering in each repo's CI and storing the result in a bucket. That needs a bucket, an IAM role for every repo and another shared workflow, which is not worth it for a few small sites.
+**Docs are rendered by the portal** and kept in the container. Backstage does that when someone opens them, and search only finds docs that are already rendered, so a small job in `docsBuilder.ts` renders all of them after a start and every 30 minutes. Backstage recommends rendering in each repo's CI and storing the result in a bucket. That needs a bucket, an IAM role for every repo and another shared workflow, which is not worth it for a few small sites.
 
 **Two template steps are our own**, in `templateActions.ts`. Templates open pull requests on `infra-live` and `platform-gitops`, which need a repo's numeric GitHub ID and a changed value in an existing YAML file. Backstage has no step for either. Two short steps with tests are less to maintain than another plugin.
 
 ## Consequences
 
-- The first visit to a docs page after a restart takes a few seconds, and a second replica would render its own copy.
+- Search finds docs up to about 15 minutes after a restart, and a second replica would render its own copy.
 - The image contains Python and MkDocs. Docs come from repos in the org, and MkDocs runs without the plugins and hooks TechDocs does not allow.
 - Move to rendering in CI with an S3 bucket when docs get slow or the portal runs more than one replica.
