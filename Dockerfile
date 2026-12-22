@@ -1,6 +1,6 @@
 # ────────────── Stage 1: build the app ──────────────
 # Runs on the builder's own CPU architecture: the output is plain JavaScript, and emulating this step is very slow.
-FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS build
+FROM --platform=$BUILDPLATFORM node:25-trixie-slim AS build
 USER node
 WORKDIR /app
 
@@ -19,7 +19,7 @@ RUN yarn build:backend \
     && tar xzf packages/backend/dist/bundle.tar.gz -C bundle
 
 # ────────────── Stage 2: runtime ──────────────
-FROM node:24-trixie-slim
+FROM node:25-trixie-slim
 WORKDIR /app
 
 # MkDocs, which TechDocs runs to turn each repo's docs/ into pages
