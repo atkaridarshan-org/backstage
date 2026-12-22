@@ -142,6 +142,12 @@ docker build --build-arg APP_VERSION=1.2.3 -t backstage:local .
 
 CI checks each pull request: types, lint, formatting, tests, production configuration, and an image build with a vulnerability report from [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
 
+A merge to `main` publishes the signed image `backstage:main-<short sha>` to Amazon ECR, and a `vX.Y.Z` tag publishes `backstage:X.Y.Z`:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
 ## Upgrade Backstage
 
 Backstage releases monthly, and its packages belong together, so Dependabot leaves them alone:
