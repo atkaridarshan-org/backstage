@@ -25,6 +25,7 @@ backend.add(import('./permissions'));
 
 backend.add(import('@backstage/plugin-scaffolder-backend'));
 backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));
+backend.add(import('./templateActions'));
 
 backend.add(import('@backstage/plugin-techdocs-backend'));
 

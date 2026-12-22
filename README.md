@@ -30,15 +30,16 @@ New to Backstage? These are the terms that matter here:
 
 ## What is here
 
-| Path                                  | Holds                                                                                 |
-| ------------------------------------- | ------------------------------------------------------------------------------------- |
-| `app-config.yaml`                     | Settings shared by every environment                                                  |
-| `app-config.development.yaml`         | Added by `yarn start`. Not in the image                                               |
-| `app-config.production.yaml`          | Added in the image. Reads environment variables                                       |
-| `packages/app`                        | The web UI: sign-in page, sidebar, and the list of frontend plugins in `package.json` |
-| `packages/backend/src/index.ts`       | The list of backend plugins                                                           |
-| `packages/backend/src/permissions.ts` | Who may do what                                                                       |
-| `Dockerfile`                          | The production image                                                                  |
+| Path                                      | Holds                                                                                        |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `app-config.yaml`                         | Settings shared by every environment                                                         |
+| `app-config.development.yaml`             | Added by `yarn start`. Not in the image                                                      |
+| `app-config.production.yaml`              | Added in the image. Reads environment variables                                              |
+| `packages/app`                            | The web UI: sign-in page, sidebar, and the list of frontend plugins in `package.json`        |
+| `packages/backend/src/index.ts`           | The list of backend plugins                                                                  |
+| `packages/backend/src/permissions.ts`     | Who may do what                                                                              |
+| `packages/backend/src/templateActions.ts` | Steps for templates that Backstage does not include: `github:repo:subject` and `yaml:update` |
+| `Dockerfile`                              | The production image                                                                         |
 
 ## What gets into the catalog
 
