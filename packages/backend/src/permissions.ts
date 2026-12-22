@@ -25,8 +25,11 @@ import {
 
 const ADMIN_GROUP = 'group:default/platform-team';
 
-// What anyone in the org may do besides reading. Everything else is for owners or admins.
-const EVERYONE = new Set([
+// Every project's team is called <project>-team. Other teams, such as guests, may only read.
+const PROJECT_TEAM = /^group:default\/.+-team$/;
+
+// What project teams may do besides reading. Everything else is for owners or admins.
+const TEAMS = new Set([
   'catalog.location.create', // registering the component a template created
   'scaffolder.action.execute',
   'scaffolder.task.create',
@@ -59,7 +62,8 @@ export class OwnershipPolicy implements PermissionPolicy {
 
     if (
       permission.attributes.action === 'read' ||
-      EVERYONE.has(permission.name)
+      (TEAMS.has(permission.name) &&
+        ownershipEntityRefs.some(ref => PROJECT_TEAM.test(ref)))
     ) {
       return { result: AuthorizeResult.ALLOW };
     }

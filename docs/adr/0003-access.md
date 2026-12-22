@@ -15,7 +15,8 @@ The portal is reachable from the internet and holds a GitHub App that can create
 **Permissions.** A policy in `permissions.ts`, checked by the backend:
 
 - `platform-team` may do everything.
-- Everyone in the org may read, run templates and register components.
+- Everyone in the org may read.
+- Members of a project's team, recognized by a name ending in `-team`, may also run templates and register components. A template creates repos with the portal's own GitHub access, so someone who is only visiting must not be able to start one.
 - Only owners may refresh or unregister an entity.
 - A template run is visible to the person who started it, since its inputs and logs may be sensitive.
 - Anything the policy does not name is refused, including actions of plugins added later.
