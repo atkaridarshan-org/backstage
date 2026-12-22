@@ -147,7 +147,7 @@ docker build --build-arg APP_VERSION=1.2.3 -t backstage:local .
 
 - The app is bundled on the builder's own architecture and only the production dependencies are installed per target, so an arm64 image does not compile under emulation.
 - It runs as uid 1000 without extra privileges. It writes to `/tmp` and to its own app folder, so the root filesystem cannot be read-only.
-- It contains Python and MkDocs, because the portal renders docs itself. Rendered pages are kept in the container and rebuilt after a restart. See [ADR 0002](docs/adr/0002-plugins-and-docs.md).
+- It contains Python and MkDocs, because the portal renders docs itself. Rendered pages are kept in the container and rebuilt after a restart. A job builds all of them a minute after the start and checks for changes every 30 minutes, so that search finds them. See [ADR 0002](docs/adr/0002-plugins-and-docs.md).
 
 CI checks each pull request: types, lint, formatting, tests, production configuration, and an image build with a vulnerability report from [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
 
