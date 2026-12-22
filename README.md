@@ -110,7 +110,7 @@ The image reads these variables. All are required.
 ### GitHub App
 
 - Installed on **all repositories** of the org. With selected repositories, discovery finds only those.
-- Repository permissions: Administration, Contents, Pull requests and Workflows: write. Actions and Metadata: read. Organization permission: Members: read.
+- Repository permissions: Administration, Contents, Pull requests and Workflows: write. Actions, Commit statuses and Metadata: read. Without Commit statuses, the docs of private repos fail to build. Organization permission: Members: read.
 - Callback URL: `<BASE_URL>/api/auth/github/handler/frame`.
 
 ### Kubernetes
