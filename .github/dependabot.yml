@@ -23,6 +23,8 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/react-dom'
         update-types: ['version-update:semver-major']
+      - dependency-name: jsdom
+        update-types: ['version-update:semver-major']
       # Local development only, and production runs an older major than this one already
       - dependency-name: embedded-postgres
         update-types: ['version-update:semver-major']
