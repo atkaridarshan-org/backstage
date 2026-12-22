@@ -15,6 +15,7 @@ backend:
   listen: ':7007'
   csp:
     connect-src: ["'self'", 'http:', 'https:']
+    img-src: ["'self'", 'data:', 'https://avatars.githubusercontent.com'] # user and team pictures
 
 techdocs:
   builder: local
