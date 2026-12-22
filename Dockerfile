@@ -42,12 +42,14 @@ RUN --mount=type=cache,target=/home/node/.yarn,uid=1000,gid=1000 \
     yarn workspaces focus --all --production
 
 COPY --from=build --chown=node:node /app/bundle/ ./
-COPY --chown=node:node app-config.yaml app-config.production.yaml ./
+COPY --chown=node:node app-config.yaml app-config.production.yaml app-config.separate-prod.yaml ./
 
 # Release version, passed by the platform CI (see ci-workflows: APP_VERSION contract)
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION \
-    NODE_ENV=production
+    NODE_ENV=production \
+    BACKSTAGE_ENV=production
 
 EXPOSE 7007
-CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]
+# Loads app-config.yaml, then app-config.<name>.yaml for every name in BACKSTAGE_ENV
+CMD ["node", "packages/backend"]

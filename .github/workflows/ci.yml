@@ -26,7 +26,9 @@ jobs:
       - run: yarn prettier:check
       - run: CI=true yarn test
       - name: Check the configuration against the plugins' schemas
-        run: yarn backstage-cli config:check --lax --config app-config.yaml --config app-config.production.yaml
+        run: |
+          yarn backstage-cli config:check --lax --config app-config.yaml --config app-config.production.yaml
+          yarn backstage-cli config:check --lax --config app-config.yaml --config app-config.production.yaml --config app-config.separate-prod.yaml
 
   image-check:
     if: github.event_name == 'pull_request'
