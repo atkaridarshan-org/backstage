@@ -43,7 +43,7 @@ New to Backstage? These are the terms that matter here:
 ## What gets into the catalog
 
 - **Users and teams** come from the GitHub org every 30 minutes. A team's slug is its group name, for example `bookstore-team`.
-- **Everything else** comes from `catalog-info.yaml` in the root of each repo's default branch, also every 30 minutes. A repo without that file is skipped.
+- **Everything else** comes from `catalog-info.yaml` in the root of each repo's default branch, also every 30 minutes. A repo without that file is skipped. The platform's own repos are grouped under the `platform` System, which is defined in the org's `.github` repo.
 - **Templates** come only from `software-templates`. They run with the portal's GitHub access, so other repos cannot define them.
 
 To add a service, commit a `catalog-info.yaml` like the one in [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend/blob/main/catalog-info.yaml). These annotations connect a component to the rest of the platform:

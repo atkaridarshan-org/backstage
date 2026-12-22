@@ -14,3 +14,4 @@ spec:
   type: website
   lifecycle: production
   owner: platform-team
+  system: platform
