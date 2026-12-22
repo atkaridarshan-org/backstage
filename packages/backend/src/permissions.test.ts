@@ -6,7 +6,11 @@ import {
   catalogLocationDeletePermission,
 } from '@backstage/plugin-catalog-common/alpha';
 import { kubernetesProxyPermission } from '@backstage/plugin-kubernetes-common';
-import { taskReadPermission } from '@backstage/plugin-scaffolder-common/alpha';
+import {
+  actionExecutePermission,
+  taskCreatePermission,
+  taskReadPermission,
+} from '@backstage/plugin-scaffolder-common/alpha';
 import { OwnershipPolicy } from './permissions';
 
 const decide = (permission: any, groups: string[] = ['bookstore-team']) => {
@@ -41,14 +45,28 @@ describe('OwnershipPolicy', () => {
     });
   });
 
-  it.each([catalogEntityReadPermission, catalogLocationCreatePermission])(
-    'lets everyone in the org: $name',
-    async permission => {
-      expect(await decide(permission)).toEqual({
+  it.each([['bookstore-team'], ['guests']])(
+    'lets everyone in the org read: %s',
+    async group => {
+      expect(await decide(catalogEntityReadPermission, [group])).toEqual({
         result: AuthorizeResult.ALLOW,
       });
     },
   );
+
+  it.each([
+    actionExecutePermission,
+    catalogLocationCreatePermission,
+    taskCreatePermission,
+  ])('lets only project teams run templates: $name', async permission => {
+    expect(await decide(permission)).toEqual({
+      result: AuthorizeResult.ALLOW,
+    });
+    for (const groups of [[], ['guests'], ['team'], ['bookstore-team-guests']])
+      expect(await decide(permission, groups)).toEqual({
+        result: AuthorizeResult.DENY,
+      });
+  });
 
   it.each([catalogLocationDeletePermission, kubernetesProxyPermission])(
     'denies non-admins: $name',

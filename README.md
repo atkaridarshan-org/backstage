@@ -67,13 +67,15 @@ With all of them set, a service page has its CI runs, docs, deployment status an
 
 GitHub sign-in is the only way in, and it works only for people the catalog loaded from the org. Someone who joins the org can sign in after the next refresh.
 
-|                                                             | Everyone in the org | Owners of an entity | `platform-team` |
-| ----------------------------------------------------------- | ------------------- | ------------------- | --------------- |
-| Browse the catalog, docs, CI, Argo CD and Kubernetes status | yes                 | yes                 | yes             |
-| Run a template and register a component                     | yes                 | yes                 | yes             |
-| Read or cancel a template run                               | their own           | their own           | all             |
-| Refresh or unregister an entity                             | no                  | yes                 | yes             |
-| Pod logs and anything else                                  | no                  | no                  | yes             |
+|                                                             | Everyone in the org | Any `<project>-team` | `platform-team` |
+| ----------------------------------------------------------- | ------------------- | -------------------- | --------------- |
+| Browse the catalog, docs, CI, Argo CD and Kubernetes status | yes                 | yes                  | yes             |
+| Run a template and register a component                     | no                  | yes                  | yes             |
+| Read or cancel a template run                               | their own           | their own            | all             |
+| Refresh or unregister an entity                             | what they own       | what they own        | yes             |
+| Pod logs and anything else                                  | no                  | no                   | yes             |
+
+A team counts as a project's team by its name, which must end in `-team`. Members of any other team, for example `guests`, can only look around.
 
 See [ADR 0003](docs/adr/0003-access.md) for the reasons, including why pod logs are limited.
 
