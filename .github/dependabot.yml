@@ -10,10 +10,30 @@ updates:
     ignore:
       # Backstage packages are released together: upgrade them with `yarn backstage-cli versions:bump`
       - dependency-name: '@backstage/*'
+      # Backstage decides which majors of these it supports
+      - dependency-name: react
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-router
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-router-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react-dom'
+        update-types: ['version-update:semver-major']
+      # Local development only, and production runs an older major than this one already
+      - dependency-name: embedded-postgres
+        update-types: ['version-update:semver-major']
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Move to a new Node LTS on purpose, together with ci.yml
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
