@@ -18,6 +18,8 @@ flowchart LR
 
 One container serves both the web UI and the API on port 7007. PostgreSQL holds the catalog, sessions and template runs. Everything in the catalog comes from GitHub, so an empty database refills itself.
 
+![The catalog: every component with its system, owner, type and tags, and filters on the left](docs/images/catalog.jpg)
+
 New to Backstage? These are the terms that matter here:
 
 | Term                | Meaning                                                                                                                                                  |
@@ -56,6 +58,10 @@ To add a service, commit a `catalog-info.yaml` like the one in [bookstore-backen
 | `backstage.io/techdocs-ref`  | `dir:.`                                          | Docs; needs `mkdocs.yml` and `docs/index.md`                          |
 | `backstage.io/kubernetes-id` | the Helm release name                            | Pods; the `service` chart sets the matching label                     |
 | `argocd/app-selector`        | `backstage.io/kubernetes-id=<Helm release name>` | Argo CD status in every environment; the Application needs that label |
+
+With all of them set, a service page has its CI runs, docs, deployment status and links in one place:
+
+![Page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline](docs/images/service.jpg)
 
 ## Who may do what
 
