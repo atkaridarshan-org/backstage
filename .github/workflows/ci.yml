@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn tsc
+      - run: yarn lint
+      - run: yarn prettier:check
+      - run: CI=true yarn test
+      - name: Check the configuration against the plugins' schemas
+        run: yarn backstage-cli config:check --lax --config app-config.yaml --config app-config.production.yaml
+
+  image-check:
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@v2
+    permissions:
+      contents: read
