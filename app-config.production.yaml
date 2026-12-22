@@ -67,3 +67,15 @@ scaffolder:
     parameters:
       imageRegistry: ${IMAGE_REGISTRY}
       platformDomain: ${PLATFORM_DOMAIN}
+
+# Links on the page of every project service. {name} is the service and {system} its project.
+serviceLinks:
+  - title: Metrics (dev)
+    icon: dashboard
+    url: https://grafana.${PLATFORM_DOMAIN}/d/service-overview?var-namespace={system}-dev&var-service={name}
+  - title: Logs (dev)
+    icon: docs
+    url: https://grafana.${PLATFORM_DOMAIN}/d/logs-explorer?var-namespace={system}-dev&var-container={name}
+  - title: Delivery pipeline
+    icon: dashboard
+    url: https://kargo.${PLATFORM_DOMAIN}/project/{system}

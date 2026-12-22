@@ -18,6 +18,8 @@
     "@backstage-community/plugin-argocd-backend": "^1.9.0",
     "@backstage/backend-defaults": "^0.20.0",
     "@backstage/backend-plugin-api": "^1.12.1",
+    "@backstage/catalog-model": "^1.10.4",
+    "@backstage/config": "^1.3.12",
     "@backstage/errors": "^1.4.1",
     "@backstage/integration": "^2.4.0",
     "@backstage/plugin-app-backend": "^0.5.21",
@@ -30,6 +32,7 @@
     "@backstage/plugin-catalog-backend-module-logs": "^0.1.29",
     "@backstage/plugin-catalog-backend-module-scaffolder-entity-model": "^0.2.27",
     "@backstage/plugin-catalog-common": "^1.2.3",
+    "@backstage/plugin-catalog-node": "^4.0.0",
     "@backstage/plugin-kubernetes-backend": "^0.22.0",
     "@backstage/plugin-permission-backend": "^0.7.19",
     "@backstage/plugin-permission-common": "^0.9.14",
@@ -50,7 +53,6 @@
   },
   "devDependencies": {
     "@backstage/cli": "^0.37.0",
-    "@backstage/config": "^1.3.12",
     "@backstage/plugin-kubernetes-common": "^0.10.0",
     "@backstage/plugin-scaffolder-common": "^2.4.1"
   },
