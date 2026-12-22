@@ -112,6 +112,7 @@ The image reads these variables. All are required.
 - Installed on **all repositories** of the org. With selected repositories, discovery finds only those.
 - Repository permissions: Administration, Contents, Pull requests and Workflows: write. Actions, Commit statuses and Metadata: read. Without Commit statuses, the docs of private repos fail to build. Organization permission: Members: read.
 - Callback URL: `<BASE_URL>/api/auth/github/handler/frame`.
+- How to create it step by step, store its credentials and replace its key: `docs/github-apps.md` in `platform-gitops`.
 
 ### Kubernetes
 
