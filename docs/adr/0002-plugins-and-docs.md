@@ -23,6 +23,8 @@ The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained to
 
 **Docs are rendered by the portal** when someone opens them, and kept in the container. Backstage recommends rendering in each repo's CI and storing the result in a bucket. That needs a bucket, an IAM role for every repo and another shared workflow, which is not worth it for a few small sites.
 
+**Two template steps are our own**, in `templateActions.ts`. Templates open pull requests on `infra-live` and `platform-gitops`, which need a repo's numeric GitHub ID and a changed value in an existing YAML file. Backstage has no step for either. The plugins that edit YAML bring many more steps, each running with the portal's GitHub access, and none looks up the ID.
+
 ## Consequences
 
 - The first visit to a docs page after a restart takes a few seconds, and a second replica would render its own copy.
