@@ -76,6 +76,9 @@ serviceLinks:
   - title: Logs (dev)
     icon: docs
     url: https://grafana.${PLATFORM_DOMAIN}/d/logs-explorer?var-namespace={system}-dev&var-container={name}
+  - title: Delivery metrics (prod)
+    icon: dashboard
+    url: https://grafana.${PLATFORM_DOMAIN}/d/delivery-metrics?var-project={system}&var-service={name}
   - title: Delivery pipeline
     icon: dashboard
     url: https://kargo.${PLATFORM_DOMAIN}/project/{system}
