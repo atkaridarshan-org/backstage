@@ -1,0 +1,49 @@
+# Loaded on top of app-config.production.yaml when prod has a cluster of its own and the portal runs there:
+# BACKSTAGE_ENV=production,separate-prod. PLATFORM_DOMAIN is then the domain of the non-prod cluster.
+
+kubernetes:
+  clusterLocatorMethods:
+    - type: config
+      clusters:
+        - name: prod
+          url: https://kubernetes.default.svc
+          authProvider: serviceAccount
+        - name: nonprod
+          url: ${NONPROD_CLUSTER_URL}
+          caData: ${NONPROD_CLUSTER_CA}
+          authProvider: serviceAccount
+          serviceAccountToken: ${NONPROD_CLUSTER_TOKEN}
+
+argocd:
+  appLocatorMethods:
+    - type: config
+      instances:
+        - name: nonprod
+          url: https://argocd.${PLATFORM_DOMAIN}
+          token: ${NONPROD_ARGOCD_AUTH_TOKEN}
+        - name: prod
+          url: ${ARGOCD_URL}
+          token: ${ARGOCD_AUTH_TOKEN}
+
+scaffolder:
+  defaultEnvironment:
+    parameters:
+      prodDomain: ${PROD_DOMAIN}
+
+# Replaces the whole list
+serviceLinks:
+  - title: Metrics (dev)
+    icon: dashboard
+    url: https://grafana.${PLATFORM_DOMAIN}/d/service-overview?var-namespace={system}-dev&var-service={name}
+  - title: Logs (dev)
+    icon: docs
+    url: https://grafana.${PLATFORM_DOMAIN}/d/logs-explorer?var-namespace={system}-dev&var-container={name}
+  - title: Metrics (prod)
+    icon: dashboard
+    url: https://grafana.${PROD_DOMAIN}/d/service-overview?var-namespace={system}-prod&var-service={name}
+  - title: Logs (prod)
+    icon: docs
+    url: https://grafana.${PROD_DOMAIN}/d/logs-explorer?var-namespace={system}-prod&var-container={name}
+  - title: Delivery pipeline
+    icon: dashboard
+    url: https://kargo.${PLATFORM_DOMAIN}/project/{system}

@@ -115,6 +115,20 @@ The image reads these variables. All are required.
 | `IMAGE_REGISTRY`                                  |        | Prefix of service images, `<registry>/<platform>`; templates write it into new values files              |
 | `PLATFORM_DOMAIN`                                 |        | Domain of the apps; used for the hostnames in templates and the links on the home page and service pages |
 
+### When prod has its own cluster
+
+The portal then runs in the prod cluster and also reads non-prod, so a service page shows every environment. Set `BACKSTAGE_ENV` to `production,separate-prod`, which adds [app-config.separate-prod.yaml](app-config.separate-prod.yaml), set `PLATFORM_DOMAIN` to the domain of the non-prod cluster, and add:
+
+| Variable                    | Secret | Meaning                                                                                  |
+| --------------------------- | ------ | ---------------------------------------------------------------------------------------- |
+| `PROD_DOMAIN`               |        | Domain of the apps in the prod cluster                                                   |
+| `NONPROD_ARGOCD_AUTH_TOKEN` | yes    | Token of a read-only account in non-prod's Argo CD, at `argocd.<PLATFORM_DOMAIN>`        |
+| `NONPROD_CLUSTER_URL`       |        | Address of non-prod's Kubernetes API. It must accept connections from the prod cluster   |
+| `NONPROD_CLUSTER_CA`        |        | Its certificate authority, in base64                                                     |
+| `NONPROD_CLUSTER_TOKEN`     | yes    | Token of a service account there, with the rights listed under [Kubernetes](#kubernetes) |
+
+The Argo CD tab asks both clusters and shows an error if either does not answer.
+
 ### GitHub App
 
 - Installed on **all repositories** of the org. With selected repositories, discovery finds only those.
