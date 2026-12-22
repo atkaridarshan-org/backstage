@@ -1,0 +1,29 @@
+# Local development only (`yarn start`). Never copied into the image.
+
+app:
+  baseUrl: http://localhost:3000
+
+backend:
+  baseUrl: http://localhost:7007
+  cors:
+    origin: http://localhost:3000
+    credentials: true
+  database:
+    client: embedded-postgres
+
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
+
+auth:
+  environment: development
+  providers:
+    # Signs in without GitHub, as an admin
+    guest:
+      userEntityRef: user:default/guest
+      ownershipEntityRefs: [user:default/guest, group:default/platform-team]
+
+techdocs:
+  generator:
+    runIn: docker

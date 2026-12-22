@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage # must equal the Helm release name, which labels the pods
+  title: Developer portal
+  description: Service catalog, docs, deployment status and templates for every project
+  annotations:
+    github.com/project-slug: atkaridarshan-org/backstage
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: backstage
+    argocd/app-selector: backstage.io/kubernetes-id=backstage
+  tags: [backstage, typescript]
+spec:
+  type: website
+  lifecycle: production
+  owner: platform-team

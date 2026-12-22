@@ -1,0 +1,54 @@
+# Settings shared by every environment. app-config.development.yaml or app-config.production.yaml is loaded on top.
+
+app:
+  title: Developer Portal
+  packages: all # find frontend plugins from packages/app/package.json
+  extensions:
+    - page:catalog:
+        config:
+          path: /
+
+organization:
+  name: atkaridarshan-org
+
+backend:
+  listen: ':7007'
+  csp:
+    connect-src: ["'self'", 'http:', 'https:']
+    img-src: ["'self'", 'data:', 'https://avatars.githubusercontent.com'] # user and team pictures
+
+techdocs:
+  builder: local
+  publisher:
+    type: local
+
+catalog:
+  rules:
+    - allow: [Component, API, Resource, System, Domain, Location]
+  providers:
+    githubOrg:
+      id: github
+      githubUrl: https://github.com
+      orgs: [atkaridarshan-org]
+      schedule:
+        initialDelay: { seconds: 10 }
+        frequency: { minutes: 30 }
+        timeout: { minutes: 5 }
+    github:
+      org:
+        organization: atkaridarshan-org
+        catalogPath: /catalog-info.yaml
+        validateLocationsExist: true
+        schedule:
+          initialDelay: { seconds: 10 }
+          frequency: { minutes: 30 }
+          timeout: { minutes: 5 }
+  locations:
+    # Only this repo may define templates, because a template runs with the portal's GitHub access
+    - type: url
+      target: https://github.com/atkaridarshan-org/software-templates/blob/main/templates/all.yaml
+      rules:
+        - allow: [Template, Location]
+
+permission:
+  enabled: true

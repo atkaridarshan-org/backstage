@@ -1,0 +1,16 @@
+.git
+.github
+.yarn/cache
+.yarn/install-state.gz
+**/node_modules
+**/dist
+dist-types
+docs
+*.md
+*.local.yaml
+.env*
+app-config.development.yaml
+Dockerfile
+docker-compose.yml
+catalog-info.yaml
+mkdocs.yml

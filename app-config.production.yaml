@@ -1,0 +1,69 @@
+# Loaded on top of app-config.yaml in the container image. Every value that differs per deployment
+# comes from an environment variable; the README lists them.
+
+app:
+  baseUrl: ${BASE_URL}
+
+backend:
+  baseUrl: ${BASE_URL}
+  health:
+    headers:
+      app-version: ${APP_VERSION} # set at image build time
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+
+integrations:
+  github:
+    - host: github.com
+      apps:
+        - appId: ${GITHUB_APP_ID}
+          clientId: ${GITHUB_APP_CLIENT_ID}
+          clientSecret: ${GITHUB_APP_CLIENT_SECRET}
+          privateKey: ${GITHUB_APP_PRIVATE_KEY}
+          webhookSecret: unused # required by the schema; the portal receives no webhooks
+          allowedInstallationOwners: [atkaridarshan-org]
+
+auth:
+  environment: production
+  providers:
+    github:
+      production:
+        clientId: ${GITHUB_APP_CLIENT_ID}
+        clientSecret: ${GITHUB_APP_CLIENT_SECRET}
+        signIn:
+          resolvers:
+            # Only people in the catalog, which is loaded from the GitHub org, can sign in
+            - resolver: userIdMatchingUserEntityAnnotation
+
+techdocs:
+  generator:
+    runIn: local
+
+kubernetes:
+  serviceLocatorMethod:
+    type: multiTenant # look for every entity in every cluster
+  clusterLocatorMethods:
+    - type: config
+      clusters:
+        - name: platform
+          url: https://kubernetes.default.svc
+          authProvider: serviceAccount
+
+argocd:
+  appLocatorMethods:
+    - type: config
+      instances:
+        - name: platform
+          url: ${ARGOCD_URL}
+          token: ${ARGOCD_AUTH_TOKEN}
+
+scaffolder:
+  defaultEnvironment:
+    parameters:
+      imageRegistry: ${IMAGE_REGISTRY}
+      platformDomain: ${PLATFORM_DOMAIN}
