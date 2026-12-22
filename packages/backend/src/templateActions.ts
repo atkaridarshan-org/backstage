@@ -122,6 +122,37 @@ export const createYamlUpdateAction = () => {
   });
 };
 
+export const createFileInsertAction = () =>
+  createTemplateAction({
+    id: 'file:insert',
+    description:
+      'Inserts text into a file, directly behind other text that must be there exactly once',
+    supportsDryRun: true,
+    schema: {
+      input: {
+        path: z => z.string(),
+        after: z => z.string().min(1),
+        text: z => z.string().min(1),
+      },
+    },
+    async handler(ctx) {
+      const { path, after, text } = ctx.input;
+      const file = resolveSafeChildPath(ctx.workspacePath, path);
+      const parts = (await readFile(file, 'utf8')).split(after);
+      if (parts.length !== 2) {
+        throw new InputError(
+          `${path} must contain this text exactly once, but has it ${
+            parts.length - 1
+          } times: ${after}`,
+        );
+      }
+      if (parts[1].includes(text) || parts[0].includes(text)) {
+        throw new InputError(`${path} already contains: ${text}`);
+      }
+      await writeFile(file, parts[0] + after + text + parts[1]);
+    },
+  });
+
 export default createBackendModule({
   pluginId: 'scaffolder',
   moduleId: 'template-actions',
@@ -137,6 +168,7 @@ export default createBackendModule({
           createGithubSubjectAction(integrations),
           createGithubReleaseCheckAction(integrations),
           createYamlUpdateAction(),
+          createFileInsertAction(),
         );
       },
     });

@@ -25,7 +25,7 @@ The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained to
 
 **Docs are rendered by the portal** and kept in the container. Backstage does that when someone opens them, and search only finds docs that are already rendered, so a small job in `docsBuilder.ts` renders all of them after a start and every 30 minutes. Backstage recommends rendering in each repo's CI and storing the result in a bucket. That needs a bucket, an IAM role for every repo and another shared workflow, which is not worth it for a few small sites.
 
-**Two template steps are our own**, in `templateActions.ts`. Templates open pull requests on `infra-live` and `platform-gitops`, which need a repo's numeric GitHub ID and a changed value in an existing YAML file. Backstage has no step for either. Two short steps with tests are less to maintain than another plugin.
+**Some template steps are our own**, in `templateActions.ts`. Templates open pull requests on `infra-live` and `platform-gitops`, which need a repo's numeric GitHub ID, a check that a version is released, and small changes to existing files. Backstage has no steps for these. A few short ones with tests are less to maintain than another plugin.
 
 ## Consequences
 
