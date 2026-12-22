@@ -4,9 +4,52 @@ app:
   title: Developer Portal
   packages: all # find frontend plugins from packages/app/package.json
   extensions:
-    - page:catalog:
+    - page:home:
         config:
           path: /
+          # The start layout, which everyone can rearrange. A laptop screen is 10 columns wide.
+          defaultConfig:
+            - component: HomePageToolkit
+              column: 0
+              row: 0
+              width: 10
+              height: 3
+            - component: HomePageStarredEntities
+              column: 0
+              row: 3
+              width: 5
+              height: 6
+            - component: HomePageRecentlyVisited
+              column: 5
+              row: 3
+              width: 5
+              height: 6
+    - home-page-widget:home/toolkit:
+        config:
+          tools:
+            - label: Create
+              url: /create
+              icon: scaffolder
+            - label: Docs
+              url: /docs
+              icon: docs
+            - label: Argo CD
+              url: 'https://argocd.${PLATFORM_DOMAIN:-example.com}'
+            - label: Kargo
+              url: 'https://kargo.${PLATFORM_DOMAIN:-example.com}'
+            - label: Grafana
+              url: 'https://grafana.${PLATFORM_DOMAIN:-example.com}'
+              icon: dashboard
+            - label: GitHub
+              url: 'https://github.com/atkaridarshan-org'
+              icon: github
+    - home-page-widget:home/random-joke: false
+    - home-page-widget:home/world-clock: false
+    # Both are needed for the visited pages
+    - api:home/visits
+    - app-root-element:home/visit-listener
+    # The Pull Requests tab of a team shows the same
+    - entity-card:github-pull-requests-board/overview: false
 
 organization:
   name: atkaridarshan-org

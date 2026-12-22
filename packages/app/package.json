@@ -16,6 +16,7 @@
   "dependencies": {
     "@backstage-community/plugin-argocd": "^3.3.0",
     "@backstage-community/plugin-github-actions": "^1.7.1",
+    "@backstage-community/plugin-github-pull-requests-board": "^1.7.1",
     "@backstage/cli": "^0.37.0",
     "@backstage/core-components": "^0.18.17",
     "@backstage/core-plugin-api": "^1.13.1",
@@ -28,6 +29,7 @@
     "@backstage/plugin-auth": "^0.1.15",
     "@backstage/plugin-catalog": "^2.2.0",
     "@backstage/plugin-catalog-graph": "^0.7.0",
+    "@backstage/plugin-home": "^0.9.13",
     "@backstage/plugin-kubernetes": "^0.12.26",
     "@backstage/plugin-org": "^0.8.2",
     "@backstage/plugin-scaffolder": "^1.41.1",
