@@ -67,7 +67,7 @@ GitHub sign-in is the only way in, and it works only for people the catalog load
 | Refresh or unregister an entity                             | no                  | yes                 | yes             |
 | Pod logs and anything else                                  | no                  | no                  | yes             |
 
-See [ADR 0003](docs/adr/0003-access.md) for the reasons, including why pod logs are limited.
+See [ADR 0003](docs/adr/0003-access.md) for the reasons, including why pod logs are limited. Everyone else reads logs in Grafana.
 
 ## Run it locally
 
@@ -147,6 +147,10 @@ A merge to `main` publishes the signed image `backstage:main-<short sha>` to Ama
 ```bash
 git tag v1.0.0 && git push origin v1.0.0
 ```
+
+## Deploy it
+
+Publishing an image does not deploy it. To move the portal to a new version, change `image.tag` in `apps/platform/prod/backstage/values.yaml` in `platform-gitops` through a pull request; Argo CD does the rest. To go back, revert that commit. New versions can change the database schema, so [run a backup](https://github.com/atkaridarshan-org/platform-gitops/blob/main/docs/restore-database.md) first.
 
 ## Upgrade Backstage
 
