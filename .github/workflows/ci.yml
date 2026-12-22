@@ -44,3 +44,10 @@ jobs:
       security-events: write
     with:
       image: backstage
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: publish
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/github-release.yml@v2
+    permissions:
+      contents: write
