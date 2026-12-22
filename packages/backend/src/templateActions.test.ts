@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { ConfigReader } from '@backstage/config';
 import { ScmIntegrations } from '@backstage/integration';
 import {
+  createGithubReleaseCheckAction,
   createGithubSubjectAction,
   createYamlUpdateAction,
 } from './templateActions';
@@ -70,5 +71,33 @@ describe('github:repo:subject', () => {
       .spyOn(global, 'fetch')
       .mockResolvedValue(new Response('{}', { status: 404 }));
     await expect(run()).rejects.toThrow('404');
+  });
+});
+
+describe('github:release:check', () => {
+  const run = (status: number) => {
+    const request = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(new Response('{}', { status }));
+    const result = createGithubReleaseCheckAction(
+      ScmIntegrations.fromConfig(new ConfigReader({})),
+    ).handler({
+      input: { repoUrl: 'github.com?owner=org&repo=shop', version: '1.0.0' },
+    } as any);
+    return { request, result };
+  };
+  afterEach(() => jest.restoreAllMocks());
+
+  it('passes when the release exists', async () => {
+    const { request, result } = run(200);
+    await result;
+    expect(request.mock.calls[0][0]).toBe(
+      'https://api.github.com/repos/org/shop/releases/tags/v1.0.0',
+    );
+  });
+
+  it('explains a missing release, and does not hide other failures', async () => {
+    await expect(run(404).result).rejects.toThrow('shop has no release 1.0.0');
+    await expect(run(500).result).rejects.toThrow('500');
   });
 });

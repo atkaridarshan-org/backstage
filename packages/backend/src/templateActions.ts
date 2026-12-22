@@ -16,6 +16,25 @@ import {
 } from '@backstage/plugin-scaffolder-node';
 import { parseDocument } from 'yaml';
 
+/** Calls the GitHub API for one repo, with the portal's own access. */
+const githubRepoRequest = async (
+  integrations: ScmIntegrations,
+  repoUrl: string,
+  path = '',
+) => {
+  const { host, owner, repo } = parseRepoUrl(repoUrl, integrations);
+  if (!owner) throw new InputError('repoUrl has no owner');
+  const { headers } = await DefaultGithubCredentialsProvider.fromIntegrations(
+    integrations,
+  ).getCredentials({ url: `https://${host}/${owner}/${repo}` });
+  const api = integrations.github.byHost(host)?.config.apiBaseUrl;
+  return {
+    owner,
+    repo,
+    response: await fetch(`${api}/repos/${owner}/${repo}${path}`, { headers }),
+  };
+};
+
 export const createGithubSubjectAction = (integrations: ScmIntegrations) =>
   createTemplateAction({
     id: 'github:repo:subject',
@@ -27,26 +46,43 @@ export const createGithubSubjectAction = (integrations: ScmIntegrations) =>
       output: { subject: z => z.string() },
     },
     async handler(ctx) {
-      const { host, owner, repo } = parseRepoUrl(
-        ctx.input.repoUrl,
-        integrations,
-      );
-      if (!owner) throw new InputError('repoUrl has no owner');
       if (ctx.isDryRun) {
+        const { owner, repo } = parseRepoUrl(ctx.input.repoUrl, integrations);
         ctx.output('subject', `repo:${owner}@0/${repo}@0`);
         return;
       }
-      const { headers } =
-        await DefaultGithubCredentialsProvider.fromIntegrations(
-          integrations,
-        ).getCredentials({ url: `https://${host}/${owner}/${repo}` });
-      const api = integrations.github.byHost(host)?.config.apiBaseUrl;
-      const response = await fetch(`${api}/repos/${owner}/${repo}`, {
-        headers,
-      });
+      const { owner, repo, response } = await githubRepoRequest(
+        integrations,
+        ctx.input.repoUrl,
+      );
       if (!response.ok) throw await ResponseError.fromResponse(response);
       const { id, owner: account } = await response.json();
       ctx.output('subject', `repo:${owner}@${account.id}/${repo}@${id}`);
+    },
+  });
+
+export const createGithubReleaseCheckAction = (integrations: ScmIntegrations) =>
+  createTemplateAction({
+    id: 'github:release:check',
+    description:
+      'Stops the template unless a version has a GitHub release, which CI creates once its image is published',
+    supportsDryRun: true,
+    schema: {
+      input: { repoUrl: z => z.string(), version: z => z.string() },
+    },
+    async handler(ctx) {
+      const { repoUrl, version } = ctx.input;
+      const { repo, response } = await githubRepoRequest(
+        integrations,
+        repoUrl,
+        `/releases/tags/v${encodeURIComponent(version)}`,
+      );
+      if (response.status === 404) {
+        throw new InputError(
+          `${repo} has no release ${version}. Push the tag v${version}, wait until its CI run is green, then try again.`,
+        );
+      }
+      if (!response.ok) throw await ResponseError.fromResponse(response);
     },
   });
 
@@ -96,8 +132,10 @@ export default createBackendModule({
         actions: scaffolderActionsExtensionPoint,
       },
       async init({ config, actions }) {
+        const integrations = ScmIntegrations.fromConfig(config);
         actions.addActions(
-          createGithubSubjectAction(ScmIntegrations.fromConfig(config)),
+          createGithubSubjectAction(integrations),
+          createGithubReleaseCheckAction(integrations),
           createYamlUpdateAction(),
         );
       },
