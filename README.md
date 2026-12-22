@@ -151,6 +151,12 @@ A merge to `main` publishes the signed image `backstage:main-<short sha>` to Ama
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
+## Deploy it
+
+Every merge to `main` publishes an image, and Kargo then opens a pull request in `platform-gitops` that puts it in prod. Merging that pull request deploys. While one is open, newer builds wait; close it to skip that build. To go back, revert the merged pull request.
+
+New versions can change the database schema, so [run a backup](https://github.com/atkaridarshan-org/platform-gitops/blob/main/docs/restore-database.md) before merging an upgrade of Backstage itself.
+
 ## Upgrade Backstage
 
 Backstage releases monthly, and its packages belong together, so Dependabot leaves them alone:
