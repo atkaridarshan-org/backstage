@@ -73,11 +73,20 @@ GitHub sign-in is the only way in, and it works only for people the catalog load
 | Run a template and register a component                     | no                  | yes                  | yes             |
 | Read or cancel a template run                               | their own           | their own            | all             |
 | Refresh or unregister an entity                             | what they own       | what they own        | yes             |
-| Pod logs and anything else                                  | no                  | no                   | yes             |
+| Write announcements, open DevTools, read pod logs           | no                  | no                   | yes             |
+| Anything else                                               | no                  | no                   | yes             |
 
 A team counts as a project's team by its name, which must end in `-team`. Members of any other team, for example `guests`, can only look around.
 
 See [ADR 0003](docs/adr/0003-access.md) for the reasons, including why pod logs are limited.
+
+## Scorecards
+
+The **Tech Insights** tab of a component, and the page of the same name, show which checks it passes: an owner, a description, docs and tags. The checks are under `techInsights` in `app-config.yaml`. The facts behind them are collected from the catalog every 30 minutes, so a fix shows up after that.
+
+## Announcements
+
+`platform-team` writes news, such as planned maintenance, under **Announcements**. The home page shows the current ones to everyone.
 
 ## Run it locally
 

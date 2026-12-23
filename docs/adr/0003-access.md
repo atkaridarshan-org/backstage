@@ -21,6 +21,8 @@ The portal is reachable from the internet and holds a GitHub App that can create
 - A template run is visible to the person who started it, since its inputs and logs may be sensitive.
 - Anything the policy does not name is refused, including actions of plugins added later.
 
+**DevTools is for `platform-team`.** It shows the portal's configuration, and its permissions count as reading, so the policy names it before the rule that lets everyone read. Running the checks of a scorecard is the opposite case: it counts as a change but only reads, so everyone may do it.
+
 **Pod logs are for `platform-team`.** The Kubernetes plugin reads logs through a general proxy to the Kubernetes API. Its permission cannot be limited to the entities someone owns, so granting it would give every member of every project whatever the portal's service account can read.
 
 **One GitHub App** does both sign-in and repository access, so there is one set of credentials to rotate.
