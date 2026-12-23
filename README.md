@@ -153,6 +153,7 @@ The portal talks to the cluster it runs in with its pod's service account, so th
 | ------------------- | ----------------------------------------------------------------------------- |
 | core                | `pods`, `pods/log`, `services`, `configmaps`, `limitranges`, `resourcequotas` |
 | `apps`              | `deployments`, `replicasets`, `statefulsets`, `daemonsets`                    |
+| `argoproj.io`       | `rollouts`, for services released as a canary                                 |
 | `autoscaling`       | `horizontalpodautoscalers`                                                    |
 | `batch`             | `jobs`, `cronjobs`                                                            |
 | `networking.k8s.io` | `ingresses`                                                                   |

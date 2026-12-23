@@ -14,7 +14,7 @@ A service page shows its latest CI runs. **Links** opens its metrics, its logs a
 
 ![Page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline](images/service.jpg)
 
-**Deployment** has three pages. Deployment Lifecycle and Deployment Summary show the Argo CD status in each environment, and Kubernetes shows the pods.
+**Deployment** has three pages. Deployment Lifecycle and Deployment Summary show the Argo CD status in each environment, and Kubernetes shows the pods. For a service released as a canary, Kubernetes also shows how far the release has come.
 
 ![Deployment Lifecycle of bookstore-backend: in sync and healthy in dev, prod and staging](images/deployment.jpg)
 
