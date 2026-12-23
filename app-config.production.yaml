@@ -53,6 +53,11 @@ kubernetes:
         - name: platform
           url: https://kubernetes.default.svc
           authProvider: serviceAccount
+          customResources:
+            # Services released as a canary have a Rollout instead of a Deployment
+            - group: argoproj.io
+              apiVersion: v1alpha1
+              plural: rollouts
 
 argocd:
   appLocatorMethods:
