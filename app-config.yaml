@@ -14,14 +14,19 @@ app:
               row: 0
               width: 10
               height: 3
-            - component: HomePageStarredEntities
+            - component: HomePageNews
               column: 0
               row: 3
+              width: 10
+              height: 4
+            - component: HomePageStarredEntities
+              column: 0
+              row: 7
               width: 5
               height: 6
             - component: HomePageRecentlyVisited
               column: 5
-              row: 3
+              row: 7
               width: 5
               height: 6
     - home-page-widget:home/toolkit:
@@ -48,6 +53,8 @@ app:
     # Both are needed for the visited pages
     - api:home/visits
     - app-root-element:home/visit-listener
+    # Starts before the pages do and then shows an error. News is on the home page instead.
+    - app-root-element:announcements/banner: false
     # The Pull Requests tab of a team shows the same
     - entity-card:github-pull-requests-board/overview: false
 
@@ -95,3 +102,62 @@ catalog:
 
 permission:
   enabled: true
+
+# Scorecards. A new check needs only an entry here, as long as one of the retrievers knows the fact.
+techInsights:
+  factRetrievers:
+    entityMetadataFactRetriever:
+      cadence: '*/30 * * * *'
+      lifecycle: { timeToLive: { weeks: 2 } }
+    entityOwnershipFactRetriever:
+      cadence: '*/30 * * * *'
+      lifecycle: { timeToLive: { weeks: 2 } }
+    techdocsFactRetriever:
+      cadence: '*/30 * * * *'
+      lifecycle: { timeToLive: { weeks: 2 } }
+  factChecker:
+    checks:
+      owner:
+        type: json-rules-engine
+        name: Has an owner
+        description: A team is set as the owner, so people know whom to ask
+        factIds: [entityOwnershipFactRetriever]
+        filter: { kind: component }
+        rule:
+          conditions:
+            all:
+              - { fact: hasGroupOwner, operator: equal, value: true }
+      description:
+        type: json-rules-engine
+        name: Has a description
+        description: The catalog says what it does
+        factIds: [entityMetadataFactRetriever]
+        filter: { kind: component }
+        rule:
+          conditions:
+            all:
+              - { fact: hasDescription, operator: equal, value: true }
+      docs:
+        type: json-rules-engine
+        name: Has docs
+        description: Its docs are readable in the portal
+        factIds: [techdocsFactRetriever]
+        filter: { kind: component }
+        rule:
+          conditions:
+            all:
+              - {
+                  fact: hasAnnotationBackstageIoTechdocsRef,
+                  operator: equal,
+                  value: true,
+                }
+      tags:
+        type: json-rules-engine
+        name: Has tags
+        description: Tags such as the language make it easier to find
+        factIds: [entityMetadataFactRetriever]
+        filter: { kind: component }
+        rule:
+          conditions:
+            all:
+              - { fact: hasTags, operator: equal, value: true }

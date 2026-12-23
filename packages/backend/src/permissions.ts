@@ -35,6 +35,9 @@ const TEAMS = new Set([
   'scaffolder.task.create',
 ]);
 
+// Showing a scorecard runs its checks. They only read the catalog, so this counts as reading.
+const RUN_CHECKS = 'tech-insights.check.run';
+
 export class OwnershipPolicy implements PermissionPolicy {
   constructor(
     private readonly userInfo: Pick<UserInfoService, 'getUserInfo'>,
@@ -52,6 +55,11 @@ export class OwnershipPolicy implements PermissionPolicy {
       return { result: AuthorizeResult.ALLOW };
     }
 
+    // The portal's own configuration and tasks. Most of these permissions count as reading.
+    if (permission.name.startsWith('devtools.')) {
+      return { result: AuthorizeResult.DENY };
+    }
+
     // Task logs and inputs belong to whoever ran the template
     if (isResourcePermission(permission, 'scaffolder-task')) {
       return createScaffolderTaskConditionalDecision(
@@ -62,6 +70,7 @@ export class OwnershipPolicy implements PermissionPolicy {
 
     if (
       permission.attributes.action === 'read' ||
+      permission.name === RUN_CHECKS ||
       (TEAMS.has(permission.name) &&
         ownershipEntityRefs.some(ref => PROJECT_TEAM.test(ref)))
     ) {
