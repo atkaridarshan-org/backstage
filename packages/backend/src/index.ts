@@ -34,7 +34,21 @@ backend.add(import('@backstage/plugin-search-backend'));
 backend.add(import('@backstage/plugin-search-backend-module-pg'));
 backend.add(import('@backstage/plugin-search-backend-module-catalog'));
 backend.add(import('@backstage/plugin-search-backend-module-techdocs'));
+backend.add(
+  import('@backstage-community/plugin-search-backend-module-announcements'),
+);
 backend.add(import('./docsBuilder'));
+
+backend.add(import('@backstage-community/plugin-announcements-backend'));
+
+// Scorecards: the facts and checks are in app-config.yaml
+backend.add(import('@backstage-community/plugin-tech-insights-backend'));
+backend.add(
+  import('@backstage-community/plugin-tech-insights-backend-module-jsonfc'),
+);
+
+// The portal's own versions, configuration and tasks, for platform-team only
+backend.add(import('@backstage/plugin-devtools-backend'));
 
 backend.add(import('@backstage/plugin-kubernetes-backend'));
 backend.add(import('@backstage-community/plugin-argocd-backend'));

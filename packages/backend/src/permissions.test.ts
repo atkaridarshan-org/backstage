@@ -5,6 +5,13 @@ import {
   catalogLocationCreatePermission,
   catalogLocationDeletePermission,
 } from '@backstage/plugin-catalog-common/alpha';
+import { techInsightsPermissions } from '@backstage-community/plugin-tech-insights-common';
+import { announcementEntityPermissions } from '@backstage-community/plugin-announcements-common';
+import {
+  devToolsAdministerPermission,
+  devToolsConfigReadPermission,
+  devToolsInfoReadPermission,
+} from '@backstage/plugin-devtools-common';
 import { kubernetesProxyPermission } from '@backstage/plugin-kubernetes-common';
 import {
   actionExecutePermission,
@@ -68,14 +75,25 @@ describe('OwnershipPolicy', () => {
       });
   });
 
-  it.each([catalogLocationDeletePermission, kubernetesProxyPermission])(
-    'denies non-admins: $name',
-    async permission => {
-      expect(await decide(permission)).toEqual({
-        result: AuthorizeResult.DENY,
+  it('lets everyone in the org see scorecards', async () => {
+    for (const permission of techInsightsPermissions)
+      expect(await decide(permission, ['guests'])).toEqual({
+        result: AuthorizeResult.ALLOW,
       });
-    },
-  );
+  });
+
+  it.each([
+    catalogLocationDeletePermission,
+    kubernetesProxyPermission,
+    devToolsAdministerPermission,
+    devToolsConfigReadPermission,
+    devToolsInfoReadPermission,
+    ...Object.values(announcementEntityPermissions),
+  ])('denies non-admins: $name', async permission => {
+    expect(await decide(permission)).toEqual({
+      result: AuthorizeResult.DENY,
+    });
+  });
 
   it('lets only owners delete an entity', async () => {
     expect(await decide(catalogEntityDeletePermission)).toMatchObject({

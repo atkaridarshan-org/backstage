@@ -18,6 +18,9 @@ The portal should show CI runs, deployment status, pods and docs. Several of the
 | Argo CD                      | `@backstage-community/plugin-argocd`                     | Maintained in the community repo, supports the new frontend system, reads through its own backend with a permission check, and shows several applications per component, one per environment |
 | Home page                    | `@backstage/plugin-home`                                 | Part of Backstage itself. Its layout and links are in `app-config.yaml`                                                                                                                      |
 | Open pull requests of a team | `@backstage-community/plugin-github-pull-requests-board` | Deployments wait in pull requests. It reads GitHub as the person who is signed in, so nobody sees a repo they have no access to                                                              |
+| Announcements                | `@backstage-community/plugin-announcements`              | News from `platform-team`, such as planned maintenance, where people already are                                                                                                             |
+| Scorecards                   | `@backstage-community/plugin-tech-insights`              | Shows what a service still lacks. Checks are configuration, and we use only the facts that come with the plugin                                                                              |
+| DevTools                     | `@backstage/plugin-devtools`                             | Part of Backstage itself. Shows `platform-team` the running versions, configuration and scheduled tasks                                                                                      |
 
 The other Argo CD option, `@roadiehq/backstage-plugin-argo-cd`, is maintained too. We prefer one source for community plugins.
 

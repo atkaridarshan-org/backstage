@@ -15,7 +15,11 @@
     "clean": "backstage-cli package clean"
   },
   "dependencies": {
+    "@backstage-community/plugin-announcements-backend": "^0.32.0",
     "@backstage-community/plugin-argocd-backend": "^1.9.0",
+    "@backstage-community/plugin-search-backend-module-announcements": "^0.25.0",
+    "@backstage-community/plugin-tech-insights-backend": "^3.4.0",
+    "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "^0.12.1",
     "@backstage/backend-defaults": "^0.20.0",
     "@backstage/backend-plugin-api": "^1.12.1",
     "@backstage/catalog-client": "^1.16.4",
@@ -34,6 +38,7 @@
     "@backstage/plugin-catalog-backend-module-scaffolder-entity-model": "^0.2.27",
     "@backstage/plugin-catalog-common": "^1.2.3",
     "@backstage/plugin-catalog-node": "^4.0.0",
+    "@backstage/plugin-devtools-backend": "^0.5.24",
     "@backstage/plugin-kubernetes-backend": "^0.22.0",
     "@backstage/plugin-permission-backend": "^0.7.19",
     "@backstage/plugin-permission-common": "^0.9.14",
@@ -53,7 +58,10 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@backstage-community/plugin-announcements-common": "^0.27.0",
+    "@backstage-community/plugin-tech-insights-common": "^0.13.0",
     "@backstage/cli": "^0.37.0",
+    "@backstage/plugin-devtools-common": "^0.1.29",
     "@backstage/plugin-kubernetes-common": "^0.10.0",
     "@backstage/plugin-scaffolder-common": "^2.4.1"
   },
