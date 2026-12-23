@@ -170,12 +170,12 @@ CI checks each pull request: types, lint, formatting, tests, production configur
 A merge to `main` publishes the signed image `backstage:main-<short sha>` to Amazon ECR, and a `vX.Y.Z` tag publishes `backstage:X.Y.Z`:
 
 ```bash
-git tag v1.0.0 && git push origin v1.0.0
+git tag v1.2.3 && git push origin v1.2.3
 ```
 
 ## Deploy it
 
-Every merge to `main` publishes an image, and Kargo then opens a pull request in `platform-gitops` that puts it in prod. Merging that pull request deploys. While one is open, newer builds wait; close it to skip that build. To go back, revert the merged pull request.
+Merging to `main` does not deploy. Tag a release as shown above, and Kargo then opens a pull request in `platform-gitops` that puts it in prod. Merging that pull request deploys. While one is open, newer releases wait; close it to skip that release. To go back, revert the merged pull request.
 
 New versions can change the database schema, so [run a backup](https://github.com/atkaridarshan-org/platform-gitops/blob/main/docs/restore-database.md) before merging an upgrade of Backstage itself.
 
