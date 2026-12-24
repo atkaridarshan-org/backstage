@@ -5,6 +5,7 @@ import { ConfigReader } from '@backstage/config';
 import { ScmIntegrations } from '@backstage/integration';
 import {
   createFileInsertAction,
+  createFileReplaceAction,
   createGithubReleaseCheckAction,
   createGithubSubjectAction,
   createYamlEnvAction,
@@ -190,5 +191,24 @@ describe('file:insert', () => {
     await expect(run('missing', 'c')).rejects.toThrow('0 times');
     await expect(run('n', 'c')).rejects.toThrow('2 times');
     await expect(run('in: [', 'a, b')).rejects.toThrow('already contains');
+  });
+});
+
+describe('file:replace', () => {
+  it('replaces every occurrence as plain text, and accepts none', async () => {
+    const workspacePath = await mkdtemp(join(tmpdir(), 'file-replace-'));
+    const file = join(workspacePath, 'values.yaml');
+    const run = (from: string, to: string) =>
+      createFileReplaceAction().handler({
+        workspacePath,
+        input: { path: 'values.yaml', from, to },
+      } as any);
+    await writeFile(file, 'a-dev.x.io a-devXx.io https://a-dev.x.io/b');
+    await run('-dev.x.io', '$&.x.io');
+    await run('missing', 'b');
+    expect(await readFile(file, 'utf8')).toBe(
+      'a$&.x.io a-devXx.io https://a$&.x.io/b',
+    );
+    await rm(workspacePath, { recursive: true });
   });
 });

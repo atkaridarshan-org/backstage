@@ -208,6 +208,27 @@ export const createFileInsertAction = () =>
     },
   });
 
+export const createFileReplaceAction = () =>
+  createTemplateAction({
+    id: 'file:replace',
+    description:
+      'Replaces every occurrence of a text in a file. Leaves the file alone if there is none.',
+    supportsDryRun: true,
+    schema: {
+      input: {
+        path: z => z.string(),
+        from: z => z.string().min(1),
+        to: z => z.string(),
+      },
+    },
+    async handler(ctx) {
+      const { path, from, to } = ctx.input;
+      const file = resolveSafeChildPath(ctx.workspacePath, path);
+      const text = await readFile(file, 'utf8');
+      await writeFile(file, text.split(from).join(to));
+    },
+  });
+
 export default createBackendModule({
   pluginId: 'scaffolder',
   moduleId: 'template-actions',
@@ -225,6 +246,7 @@ export default createBackendModule({
           createYamlUpdateAction(),
           createYamlEnvAction(),
           createFileInsertAction(),
+          createFileReplaceAction(),
         );
       },
     });
