@@ -14,7 +14,7 @@ import {
   parseRepoUrl,
   scaffolderActionsExtensionPoint,
 } from '@backstage/plugin-scaffolder-node';
-import { parseDocument } from 'yaml';
+import { isMap, isScalar, parseDocument, Scalar } from 'yaml';
 
 /** Calls the GitHub API for one repo, with the portal's own access. */
 const githubRepoRequest = async (
@@ -122,6 +122,61 @@ export const createYamlUpdateAction = () => {
   });
 };
 
+export const createYamlEnvAction = () =>
+  createTemplateAction({
+    id: 'yaml:env',
+    description:
+      'Sets and removes environment variables under env in a YAML file and keeps its comments',
+    supportsDryRun: true,
+    schema: {
+      input: {
+        path: z => z.string(),
+        set: z =>
+          z
+            .array(
+              z.object({
+                name: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+                value: z.string(),
+              }),
+            )
+            .default([]),
+        remove: z => z.array(z.string()).default([]),
+      },
+    },
+    async handler(ctx) {
+      const { path, set = [], remove = [] } = ctx.input;
+      const names = [...set.map(({ name }) => name), ...remove];
+      const repeated = names.find((name, i) => names.indexOf(name) !== i);
+      if (repeated) throw new InputError(`${repeated} is listed twice`);
+
+      const file = resolveSafeChildPath(ctx.workspacePath, path);
+      const document = parseDocument(await readFile(file, 'utf8'));
+      if (document.errors.length) throw new InputError(`${path} is not valid`);
+      const env = document.toJS()?.env ?? {};
+      // An empty `env:` cannot take entries
+      if (!isMap(document.get('env'))) document.delete('env');
+      for (const name of remove) {
+        if (!Object.hasOwn(env, name)) {
+          throw new InputError(`${path} has no env.${name}`);
+        }
+        document.deleteIn(['env', name]);
+      }
+      const changed = set.filter(({ name, value }) => env[name] !== value);
+      if (!changed.length && !remove.length) {
+        throw new InputError('These variables already have these values');
+      }
+      for (const { name, value } of changed) {
+        const old = document.getIn(['env', name], true);
+        const scalar = isScalar(old) ? old : new Scalar(value);
+        scalar.value = value;
+        // Always quoted, because Helm reads a plain on, no or 1_000 as something else
+        scalar.type = Scalar.QUOTE_DOUBLE;
+        document.setIn(['env', name], scalar);
+      }
+      await writeFile(file, document.toString({ lineWidth: 0 }));
+    },
+  });
+
 export const createFileInsertAction = () =>
   createTemplateAction({
     id: 'file:insert',
@@ -168,6 +223,7 @@ export default createBackendModule({
           createGithubSubjectAction(integrations),
           createGithubReleaseCheckAction(integrations),
           createYamlUpdateAction(),
+          createYamlEnvAction(),
           createFileInsertAction(),
         );
       },

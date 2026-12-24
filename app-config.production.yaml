@@ -87,3 +87,6 @@ serviceLinks:
   - title: Delivery pipeline
     icon: dashboard
     url: https://kargo.${PLATFORM_DOMAIN}/project/{system}
+  - title: Change environment variables
+    icon: scaffolder
+    url: ${BASE_URL}/create/templates/default/change-env?formData=%7B%22component%22%3A%22component%3Adefault%2F{name}%22%7D
