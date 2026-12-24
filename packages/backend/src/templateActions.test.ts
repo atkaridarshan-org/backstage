@@ -7,6 +7,7 @@ import {
   createFileInsertAction,
   createGithubReleaseCheckAction,
   createGithubSubjectAction,
+  createYamlEnvAction,
   createYamlUpdateAction,
 } from './templateActions';
 
@@ -42,6 +43,67 @@ describe('yaml:update', () => {
       'has no image.tga',
     );
     await expect(run({ path: '../values.yaml' })).rejects.toThrow();
+  });
+});
+
+describe('yaml:env', () => {
+  let workspacePath: string;
+  beforeEach(async () => {
+    workspacePath = await mkdtemp(join(tmpdir(), 'yaml-env-'));
+  });
+  afterEach(() => rm(workspacePath, { recursive: true }));
+
+  const run = async (before: string, input: object) => {
+    const file = join(workspacePath, 'values.yaml');
+    await writeFile(file, before);
+    await createYamlEnvAction().handler({
+      workspacePath,
+      input: { path: 'values.yaml', ...input },
+    } as any);
+    return readFile(file, 'utf8');
+  };
+  const values = '# a comment\nenv:\n  PORT: "80"\n  OLD: x # why\n';
+
+  it('adds, changes and removes variables and keeps the rest', async () => {
+    expect(
+      await run(values, {
+        set: [
+          { name: 'PORT', value: '81' },
+          { name: 'DEBUG', value: 'true' },
+        ],
+        remove: ['OLD'],
+      }),
+    ).toBe('# a comment\nenv:\n  PORT: "81"\n  DEBUG: "true"\n');
+  });
+
+  it('works without variables in the file', async () => {
+    const set = [{ name: 'A', value: 'b: #c' }];
+    expect(await run('replicas: 1\n', { set })).toBe(
+      'replicas: 1\nenv:\n  A: "b: #c"\n',
+    );
+  });
+
+  it('quotes every value, and keeps the comment next to it', async () => {
+    const set = [
+      { name: 'A', value: 'on' },
+      { name: 'B', value: '1000000' },
+    ];
+    expect(await run('env:\n  A: x # why\n  B: 1000000\n', { set })).toBe(
+      'env:\n  A: "on" # why\n  B: "1000000"\n',
+    );
+    expect(await run('env:\n', { set: [set[0]] })).toBe('env:\n  A: "on"\n');
+  });
+
+  it('refuses what is unclear or changes nothing', async () => {
+    const port = { name: 'PORT', value: '80' };
+    await expect(run(values, { set: [port] })).rejects.toThrow('already have');
+    await expect(run(values, {})).rejects.toThrow('already have');
+    await expect(run(values, { remove: ['NEW'] })).rejects.toThrow(
+      'has no env.NEW',
+    );
+    await expect(
+      run(values, { set: [port], remove: ['PORT'] }),
+    ).rejects.toThrow('PORT is listed twice');
   });
 });
 
