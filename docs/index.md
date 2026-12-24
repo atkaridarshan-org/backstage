@@ -10,7 +10,7 @@ The portal lists every service with its owner, docs, CI runs, Argo CD status and
 
 ## See how it is doing
 
-A service page shows its latest CI runs. **Links** opens its metrics, its logs and its delivery pipeline.
+A service page shows its latest CI runs. **Links** opens its metrics, its logs, its delivery pipeline and the form that changes its environment variables.
 
 ![Page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline](images/service.jpg)
 
@@ -24,12 +24,12 @@ A service page shows its latest CI runs. **Links** opens its metrics, its logs a
 
 ![TechDocs page of bookstore-backend, with its pages on the left and a table of contents on the right](images/docs.jpg)
 
-## Add a service
+## Add or change a service
 
-- To create a new one, use **Create** in the sidebar. The same page has the templates that add an environment and retire a service.
+- To create a new one, use **Create** in the sidebar. The same page has the templates that set up a project, change environment variables, add an environment and retire a service. Those only open pull requests, so nothing changes until they are merged.
 - To register an existing one, add a `catalog-info.yaml` to its repo.
 
-![The Create page with three templates: Add an environment, New Node.js service and Retire a service](images/create.jpg)
+![The Create page with five templates: New project, New Node.js service, Change environment variables, Add an environment and Retire a service](images/create.jpg)
 
 ## More
 
