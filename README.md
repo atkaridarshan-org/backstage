@@ -175,7 +175,7 @@ docker build --build-arg APP_VERSION=1.2.3 -t backstage:local .
 - It runs as uid 1000 without extra privileges. It writes to `/tmp` and to its own app folder, so the root filesystem cannot be read-only.
 - It contains Python and MkDocs, because the portal renders docs itself. Rendered pages are kept in the container and rebuilt after a restart. A job builds all of them a minute after the start and checks for changes every 30 minutes, so that search finds them. See [ADR 0002](docs/adr/0002-plugins-and-docs.md).
 
-CI checks each pull request: types, lint, formatting, tests, production configuration, and an image build with a vulnerability report from [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
+CI checks each pull request: types, lint, formatting, tests, production configuration, and an image build by [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) that fails on a [critical vulnerability with a fix](https://github.com/atkaridarshan-org/ci-workflows#when-a-vulnerability-blocks-a-build).
 
 A merge to `main` publishes the signed image `backstage:main-<short sha>` to Amazon ECR, and a `vX.Y.Z` tag publishes `backstage:X.Y.Z`:
 
