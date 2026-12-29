@@ -14,11 +14,11 @@
     "lint": "backstage-cli package lint"
   },
   "dependencies": {
-    "@backstage-community/plugin-announcements": "^3.0.1",
-    "@backstage-community/plugin-announcements-react": "^0.33.1",
+    "@backstage-community/plugin-announcements": "^3.1.0",
+    "@backstage-community/plugin-announcements-react": "^0.34.0",
     "@backstage-community/plugin-argocd": "^3.3.0",
-    "@backstage-community/plugin-github-actions": "^1.7.1",
-    "@backstage-community/plugin-github-pull-requests-board": "^1.7.1",
+    "@backstage-community/plugin-github-actions": "^1.8.0",
+    "@backstage-community/plugin-github-pull-requests-board": "^1.8.0",
     "@backstage-community/plugin-tech-insights": "^1.7.0",
     "@backstage/cli": "^0.37.0",
     "@backstage/core-components": "^0.18.17",
