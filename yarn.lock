@@ -1383,86 +1383,86 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-announcements-backend@npm:^0.32.0":
-  version: 0.32.0
-  resolution: "@backstage-community/plugin-announcements-backend@npm:0.32.0"
+"@backstage-community/plugin-announcements-backend@npm:^0.33.0":
+  version: 0.33.0
+  resolution: "@backstage-community/plugin-announcements-backend@npm:0.33.0"
   dependencies:
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
-    "@backstage/backend-defaults": "npm:^0.19.0"
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/plugin-events-node": "npm:^0.5.0"
-    "@backstage/plugin-notifications-node": "npm:^0.2.32"
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@backstage/plugin-signals-node": "npm:^0.2.7"
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
+    "@backstage/backend-defaults": "npm:^0.20.0"
+    "@backstage/backend-plugin-api": "npm:^1.12.1"
+    "@backstage/errors": "npm:^1.4.1"
+    "@backstage/plugin-events-node": "npm:^0.5.1"
+    "@backstage/plugin-notifications-node": "npm:^0.2.33"
+    "@backstage/plugin-permission-common": "npm:^0.9.14"
+    "@backstage/plugin-signals-node": "npm:^0.2.8"
     express: "npm:^4.17.1"
     express-promise-router: "npm:^4.1.0"
     knex: "npm:^3.0.1"
     luxon: "npm:^3.2.0"
     slugify: "npm:^1.6.6"
     uuid: "npm:^13.0.0"
-  checksum: 10c0/ba54e5d91c3485461cdfe4ade474ca39421703fdec422c15ba365a19a6a8995bfc70cda6ff6f2bdd36f39442ea45065fe0177bcd1b05065ba7bf86bb68e3d617
+  checksum: 10c0/cb42df841c633888a73fc8636d28d457831dc044654d18230aa802bf6e9f97188ec1aea0f0f7566a1c47ddac9eabc136023c02d7aa59d52fc45718e1a95d0bc0
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-announcements-common@npm:^0.27.0":
-  version: 0.27.0
-  resolution: "@backstage-community/plugin-announcements-common@npm:0.27.0"
+"@backstage-community/plugin-announcements-common@npm:^0.28.0":
+  version: 0.28.0
+  resolution: "@backstage-community/plugin-announcements-common@npm:0.28.0"
   dependencies:
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-  checksum: 10c0/88af7957cb019d32eed07cd3302e241ad5fcb88c8bb540825f3a4073fd7537e3262a75ed42981762c4d30de27e929ccc9bdbf9698b5b3f320abc500095ac3b93
+    "@backstage/plugin-permission-common": "npm:^0.9.14"
+  checksum: 10c0/fd76dbe76ebdb932158fa4b9ddc37ea3094826fc9af0465d1116c62ef8df079f7c4673b0c556d7fb4d7eb8081623a9eef62bad770cf7a2f8b146de7bcbbbd4bc
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-announcements-node@npm:^0.25.0":
-  version: 0.25.0
-  resolution: "@backstage-community/plugin-announcements-node@npm:0.25.0"
+"@backstage-community/plugin-announcements-node@npm:^0.26.0":
+  version: 0.26.0
+  resolution: "@backstage-community/plugin-announcements-node@npm:0.26.0"
   dependencies:
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
-    "@backstage/errors": "npm:^1.4.0"
-  checksum: 10c0/24a14331e58d8a381a68df6dd99bcb5884dc2a81d3be8e76019893b0f2cc7dc1757be6bb0e4bb97a68f4588d715e79dfe00bfdd01fce5a4227c698ee168e939e
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
+    "@backstage/backend-plugin-api": "npm:^1.12.1"
+    "@backstage/errors": "npm:^1.4.1"
+  checksum: 10c0/bab96a8bc1f1e996585b009b5fd09f41d39d57ca20fdec143661d7d21b107d76a8f72161ec798d030a38896a392b74292f0648ad3bb6e6834e17c4ac33703a4f
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-announcements-react@npm:^0.33.1":
-  version: 0.33.1
-  resolution: "@backstage-community/plugin-announcements-react@npm:0.33.1"
+"@backstage-community/plugin-announcements-react@npm:^0.34.0":
+  version: 0.34.0
+  resolution: "@backstage-community/plugin-announcements-react@npm:0.34.0"
   dependencies:
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/plugin-catalog-react": "npm:^4.0.0"
-    "@backstage/plugin-permission-react": "npm:^0.5.7"
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
+    "@backstage/catalog-model": "npm:^1.10.4"
+    "@backstage/core-plugin-api": "npm:^1.13.1"
+    "@backstage/errors": "npm:^1.4.1"
+    "@backstage/frontend-plugin-api": "npm:^1.1.0"
+    "@backstage/plugin-catalog-react": "npm:^4.1.0"
+    "@backstage/plugin-permission-react": "npm:^0.5.8"
     luxon: "npm:^3.4.4"
     react-use: "npm:^17.2.4"
   peerDependencies:
     react: ^18.0.0
-  checksum: 10c0/c5fc2a97b713726cc3e5c752430a6d5842e326becf5d36c1f40bfb68fbf9f3a4a072e51f7668ea5f110dc6d17328ced3b91e1621b5cdaf505b64355fb7fa11e7
+  checksum: 10c0/f07c090ec3ee4ce290b541bfd1cf05e1e583d66b9224636f61100399d6e5e55c63ad5f359e6970706c705897fbf4d0511234e90c77d89c28c387f6ff9a1d61e1
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-announcements@npm:^3.0.1":
-  version: 3.0.1
-  resolution: "@backstage-community/plugin-announcements@npm:3.0.1"
+"@backstage-community/plugin-announcements@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@backstage-community/plugin-announcements@npm:3.1.0"
   dependencies:
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
-    "@backstage-community/plugin-announcements-react": "npm:^0.33.1"
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/core-compat-api": "npm:^0.6.0"
-    "@backstage/core-components": "npm:^0.18.16"
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/plugin-catalog-react": "npm:^4.0.0"
-    "@backstage/plugin-permission-react": "npm:^0.5.7"
-    "@backstage/plugin-search-common": "npm:^1.2.27"
-    "@backstage/plugin-search-react": "npm:^1.12.0"
-    "@backstage/plugin-signals-react": "npm:^0.0.28"
-    "@backstage/theme": "npm:^0.7.4"
-    "@backstage/ui": "npm:^0.20.0"
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
+    "@backstage-community/plugin-announcements-react": "npm:^0.34.0"
+    "@backstage/catalog-model": "npm:^1.10.4"
+    "@backstage/core-compat-api": "npm:^0.6.1"
+    "@backstage/core-components": "npm:^0.18.17"
+    "@backstage/core-plugin-api": "npm:^1.13.1"
+    "@backstage/errors": "npm:^1.4.1"
+    "@backstage/frontend-plugin-api": "npm:^1.1.0"
+    "@backstage/plugin-catalog-react": "npm:^4.1.0"
+    "@backstage/plugin-permission-react": "npm:^0.5.8"
+    "@backstage/plugin-search-common": "npm:^1.2.28"
+    "@backstage/plugin-search-react": "npm:^1.13.0"
+    "@backstage/plugin-signals-react": "npm:^0.0.29"
+    "@backstage/theme": "npm:^0.7.5"
+    "@backstage/ui": "npm:^0.20.1"
     "@internationalized/date": "npm:^3.12.4"
     "@remixicon/react": "npm:>=4.6.0 <4.9.0"
     "@types/react": "npm:^18.0.0"
@@ -1475,7 +1475,7 @@ __metadata:
     react: ^18.0.0
     react-dom: ^18.0.0
     react-router-dom: ^6.3.0
-  checksum: 10c0/f25d4904d221a31ab2e2cc358b037e97d55b9e0eff88b04454b2bbc5fd716c86cf5424896d51bb847c59aff8d7f0ce56225f939413c8e1ced243017510eb80ee
+  checksum: 10c0/309bad1365cb1f8c094762dbda0fa396355b20074aadb4971f41e94a68b1c7fe1108ae4a30986950601ad58a7e6abcd7becfd839b7d5a1a383cf1e4b2ff117f8
   languageName: node
   linkType: hard
 
@@ -1550,19 +1550,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-github-actions@npm:^1.7.1":
-  version: 1.7.1
-  resolution: "@backstage-community/plugin-github-actions@npm:1.7.1"
+"@backstage-community/plugin-github-actions@npm:^1.8.0":
+  version: 1.8.0
+  resolution: "@backstage-community/plugin-github-actions@npm:1.8.0"
   dependencies:
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/core-compat-api": "npm:^0.6.0"
-    "@backstage/core-components": "npm:^0.18.16"
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/integration": "npm:^2.2.0"
-    "@backstage/integration-react": "npm:^1.3.0"
-    "@backstage/plugin-catalog-react": "npm:^4.0.0"
-    "@backstage/ui": "npm:^0.20.0"
+    "@backstage/catalog-model": "npm:^1.10.4"
+    "@backstage/core-compat-api": "npm:^0.6.1"
+    "@backstage/core-components": "npm:^0.18.17"
+    "@backstage/core-plugin-api": "npm:^1.13.1"
+    "@backstage/frontend-plugin-api": "npm:^1.1.0"
+    "@backstage/integration": "npm:^2.4.0"
+    "@backstage/integration-react": "npm:^1.3.1"
+    "@backstage/plugin-catalog-react": "npm:^4.1.0"
+    "@backstage/ui": "npm:^0.20.1"
     "@material-ui/core": "npm:^4.12.2"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
     "@octokit/rest": "npm:^19.0.3"
@@ -1577,22 +1577,22 @@ __metadata:
     react: ^18.0.0
     react-dom: ^18.0.0
     react-router-dom: ^6.30.2
-  checksum: 10c0/cc3df0988c313fb30c3c149d48aef665a81aaa88aa7c1dda8a77a05e1b8f9a936e6ec3e8581ba279f92148a59548b49cbdea0bf1b85bf3a6aa2557c19398ae76
+  checksum: 10c0/e60f5ad69128df9861de702c88d4b0256e1b42744a651a5953f648b0020c75ea9167b2417cd07e47ee87c7e0d0cf7ebd27667695155d44f71a656da43dcf8b0d
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-github-pull-requests-board@npm:^1.7.1":
-  version: 1.7.1
-  resolution: "@backstage-community/plugin-github-pull-requests-board@npm:1.7.1"
+"@backstage-community/plugin-github-pull-requests-board@npm:^1.8.0":
+  version: 1.8.0
+  resolution: "@backstage-community/plugin-github-pull-requests-board@npm:1.8.0"
   dependencies:
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/core-compat-api": "npm:^0.6.0"
-    "@backstage/core-components": "npm:^0.18.16"
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/integration": "npm:^2.2.0"
-    "@backstage/plugin-catalog-react": "npm:^4.0.0"
-    "@backstage/ui": "npm:^0.20.0"
+    "@backstage/catalog-model": "npm:^1.10.4"
+    "@backstage/core-compat-api": "npm:^0.6.1"
+    "@backstage/core-components": "npm:^0.18.17"
+    "@backstage/core-plugin-api": "npm:^1.13.1"
+    "@backstage/frontend-plugin-api": "npm:^1.1.0"
+    "@backstage/integration": "npm:^2.4.0"
+    "@backstage/plugin-catalog-react": "npm:^4.1.0"
+    "@backstage/ui": "npm:^0.20.1"
     "@material-ui/core": "npm:^4.12.2"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
     "@octokit/rest": "npm:^19.0.3"
@@ -1604,20 +1604,20 @@ __metadata:
     react: ^18.0.0
     react-dom: ^18.0.0
     react-router-dom: ^6.30.2
-  checksum: 10c0/ab5d08a91dba28bdd0b9d5333e459be06f3a59c76769c14699c53d75a4201bc36fec7251a23787a2e0a717b5d5248c282b6bb3c153cc60cd691ea03ac5c3b3e8
+  checksum: 10c0/a38fdaa3c663fc93cb4625cfc6dabc733a633d145d8eff6c4b039eff5cf1d9681108182d9f244dc9291377c752b6c2946810ed5b3122daa8fdad2e1a576be8cb
   languageName: node
   linkType: hard
 
-"@backstage-community/plugin-search-backend-module-announcements@npm:^0.25.0":
-  version: 0.25.0
-  resolution: "@backstage-community/plugin-search-backend-module-announcements@npm:0.25.0"
+"@backstage-community/plugin-search-backend-module-announcements@npm:^0.26.0":
+  version: 0.26.0
+  resolution: "@backstage-community/plugin-search-backend-module-announcements@npm:0.26.0"
   dependencies:
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
-    "@backstage-community/plugin-announcements-node": "npm:^0.25.0"
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
-    "@backstage/plugin-search-backend-node": "npm:^1.4.10"
-    "@backstage/plugin-search-common": "npm:^1.2.27"
-  checksum: 10c0/d77ec83a380bb2d6c17badc641875eb2c5a78dab6fdc3bdb53a40914f9847b89e1c351d90069581a25cdc423b1fdaa5a4f74b987021b71211c871f6cf8673646
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
+    "@backstage-community/plugin-announcements-node": "npm:^0.26.0"
+    "@backstage/backend-plugin-api": "npm:^1.12.1"
+    "@backstage/plugin-search-backend-node": "npm:^1.4.11"
+    "@backstage/plugin-search-common": "npm:^1.2.28"
+  checksum: 10c0/cdb038821a183645ff4b9cedc6dded07f04726e527848241e83d97e7077519e0db5bbe6907a194cc93a5dbef7c8b38e98a86fee78346ff27d3cbaddbd416052f
   languageName: node
   linkType: hard
 
@@ -1769,7 +1769,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/backend-defaults@npm:^0.19.0, @backstage/backend-defaults@npm:^0.19.1":
+"@backstage/backend-defaults@npm:^0.19.1":
   version: 0.19.1
   resolution: "@backstage/backend-defaults@npm:0.19.1"
   dependencies:
@@ -2897,7 +2897,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/integration-react@npm:^1.3.0, @backstage/integration-react@npm:^1.3.1":
+"@backstage/integration-react@npm:^1.3.1":
   version: 1.3.1
   resolution: "@backstage/integration-react@npm:1.3.1"
   dependencies:
@@ -2918,7 +2918,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/integration@npm:^2.2.0, @backstage/integration@npm:^2.3.0, @backstage/integration@npm:^2.4.0":
+"@backstage/integration@npm:^2.3.0, @backstage/integration@npm:^2.4.0":
   version: 2.4.0
   resolution: "@backstage/integration@npm:2.4.0"
   dependencies:
@@ -3884,7 +3884,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-notifications-node@npm:^0.2.32":
+"@backstage/plugin-notifications-node@npm:^0.2.33":
   version: 0.2.33
   resolution: "@backstage/plugin-notifications-node@npm:0.2.33"
   dependencies:
@@ -4293,7 +4293,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-search-backend-node@npm:^1.4.10, @backstage/plugin-search-backend-node@npm:^1.4.11":
+"@backstage/plugin-search-backend-node@npm:^1.4.11":
   version: 1.4.11
   resolution: "@backstage/plugin-search-backend-node@npm:1.4.11"
   dependencies:
@@ -4331,7 +4331,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-search-common@npm:^1.2.27, @backstage/plugin-search-common@npm:^1.2.28":
+"@backstage/plugin-search-common@npm:^1.2.28":
   version: 1.2.28
   resolution: "@backstage/plugin-search-common@npm:1.2.28"
   dependencies:
@@ -4341,7 +4341,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-search-react@npm:^1.12.0, @backstage/plugin-search-react@npm:^1.13.0":
+"@backstage/plugin-search-react@npm:^1.13.0":
   version: 1.13.0
   resolution: "@backstage/plugin-search-react@npm:1.13.0"
   dependencies:
@@ -4419,7 +4419,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-signals-node@npm:^0.2.7, @backstage/plugin-signals-node@npm:^0.2.8":
+"@backstage/plugin-signals-node@npm:^0.2.8":
   version: 0.2.8
   resolution: "@backstage/plugin-signals-node@npm:0.2.8"
   dependencies:
@@ -4427,25 +4427,6 @@ __metadata:
     "@backstage/plugin-events-node": "npm:^0.5.1"
     "@backstage/types": "npm:^1.2.3"
   checksum: 10c0/0e21eb2f448dc37308097dc422ddcffacfc92420b66dc44edbd2de409c8f663c00cdf836e3ce3632d2f7d79c6af4210545f57de1a224d5f7329a37f1b3f45ea2
-  languageName: node
-  linkType: hard
-
-"@backstage/plugin-signals-react@npm:^0.0.28":
-  version: 0.0.28
-  resolution: "@backstage/plugin-signals-react@npm:0.0.28"
-  dependencies:
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/types": "npm:^1.2.2"
-    "@material-ui/core": "npm:^4.12.4"
-  peerDependencies:
-    "@types/react": ^18.0.0
-    react: ^18.0.0
-    react-dom: ^18.0.0
-    react-router-dom: ^6.30.2
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/36cd07f16af96a8e9294471191d52739160cbefee9b9725dbfc45842f974dcb0cf11715a437239d1c7f0bf6db5ae41a14a1202a0eea8ba182e92b20d07da9458
   languageName: node
   linkType: hard
 
@@ -6887,7 +6868,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@material-ui/core@npm:^4.12.2, @material-ui/core@npm:^4.12.4, @material-ui/core@npm:^4.9.13":
+"@material-ui/core@npm:^4.12.2, @material-ui/core@npm:^4.9.13":
   version: 4.12.4
   resolution: "@material-ui/core@npm:4.12.4"
   dependencies:
@@ -13936,11 +13917,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "app@workspace:packages/app"
   dependencies:
-    "@backstage-community/plugin-announcements": "npm:^3.0.1"
-    "@backstage-community/plugin-announcements-react": "npm:^0.33.1"
+    "@backstage-community/plugin-announcements": "npm:^3.1.0"
+    "@backstage-community/plugin-announcements-react": "npm:^0.34.0"
     "@backstage-community/plugin-argocd": "npm:^3.3.0"
-    "@backstage-community/plugin-github-actions": "npm:^1.7.1"
-    "@backstage-community/plugin-github-pull-requests-board": "npm:^1.7.1"
+    "@backstage-community/plugin-github-actions": "npm:^1.8.0"
+    "@backstage-community/plugin-github-pull-requests-board": "npm:^1.8.0"
     "@backstage-community/plugin-tech-insights": "npm:^1.7.0"
     "@backstage/cli": "npm:^0.37.0"
     "@backstage/core-components": "npm:^0.18.17"
@@ -14571,10 +14552,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "backend@workspace:packages/backend"
   dependencies:
-    "@backstage-community/plugin-announcements-backend": "npm:^0.32.0"
-    "@backstage-community/plugin-announcements-common": "npm:^0.27.0"
+    "@backstage-community/plugin-announcements-backend": "npm:^0.33.0"
+    "@backstage-community/plugin-announcements-common": "npm:^0.28.0"
     "@backstage-community/plugin-argocd-backend": "npm:^1.9.0"
-    "@backstage-community/plugin-search-backend-module-announcements": "npm:^0.25.0"
+    "@backstage-community/plugin-search-backend-module-announcements": "npm:^0.26.0"
     "@backstage-community/plugin-tech-insights-backend": "npm:^3.4.0"
     "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "npm:^0.12.1"
     "@backstage-community/plugin-tech-insights-common": "npm:^0.13.0"

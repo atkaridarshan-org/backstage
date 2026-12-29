@@ -15,9 +15,9 @@
     "clean": "backstage-cli package clean"
   },
   "dependencies": {
-    "@backstage-community/plugin-announcements-backend": "^0.32.0",
+    "@backstage-community/plugin-announcements-backend": "^0.33.0",
     "@backstage-community/plugin-argocd-backend": "^1.9.0",
-    "@backstage-community/plugin-search-backend-module-announcements": "^0.25.0",
+    "@backstage-community/plugin-search-backend-module-announcements": "^0.26.0",
     "@backstage-community/plugin-tech-insights-backend": "^3.4.0",
     "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "^0.12.1",
     "@backstage/backend-defaults": "^0.20.0",
@@ -58,7 +58,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@backstage-community/plugin-announcements-common": "^0.27.0",
+    "@backstage-community/plugin-announcements-common": "^0.28.0",
     "@backstage-community/plugin-tech-insights-common": "^0.13.0",
     "@backstage/cli": "^0.37.0",
     "@backstage/plugin-devtools-common": "^0.1.29",
